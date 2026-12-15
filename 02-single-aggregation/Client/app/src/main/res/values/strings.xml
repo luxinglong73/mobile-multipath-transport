@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">单机聚合R2</string>
+<!--    <string name="open_socket">OpenSocket</string>-->
+<!--    <string name="close_socket">closeSocket</string>-->
+<!--    <string name="register">registerApp</string>-->
+<!--    <string name="unregister">unregisterApp</string>-->
+<!--    <string name="get_available_net_interface">getAvailableNetInterface</string>-->
+<!--    <string name="get_mobile_signal_level">getMobileSignalLevel</string>-->
+<!--    <string name="get_wifi_signal_level">getWiFiSignalLevel</string>-->
+<!--    <string name="bind_to_mobile_interface">bindToMobileInterface</string>-->
+<!--    <string name="bind_to_wifi_interface">bindToWiFiInterface</string>-->
+<!--    <string name="get_traffic_state">getTrafficStats</string>-->
+<!--    <string name="test_website">testWebSite</string>-->
+
+    <string name="test_uplink">TestUplink</string>
+    <string name="test_downlink">TestDownlink</string>
+    <string name="test_accelelerate">TestAcceleration</string>
+    <string name="test_wifi">TestWIFI</string>
+    <string name="test_lte">TestLTE</string>
+    <string name="start_vpnService">startVpnService</string>
+    <string name="test_stop">Stop</string>
+
+    <string name="test_prelink">TestPrelink</string>
+
+
+
+    <string name="test_splb_mode5">testSplbMode5</string>
+    <string name="stop_test_splb_mode5">stopTestSplbMode5</string>
+
+    <string name="undefined">Undefined</string>
+
+
+    <string name="recv_msg">receive message:</string>
+    <!--<string name=""></string>
+    <string name=""></string>
+    <string name=""></string>
+    <string name=""></string>-->
+
+
+    <string name="start_button">start</string>
+    <string name="start_game">Go</string>
+    <string name="stop_button">stop</string>
+</resources>

@@ -1,0 +1,114 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def proxyHost = (project.findProperty('proxyHost') ?: localProps.getProperty('proxy.host', '203.0.113.10')).toString()
+def proxyWifiPort = (project.findProperty('proxyWifiPort') ?: localProps.getProperty('proxy.wifi.port', '18881')).toInteger()
+def proxyLtePort = (project.findProperty('proxyLtePort') ?: localProps.getProperty('proxy.lte.port', '18882')).toInteger()
+
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+def hasCustomKeystore = keystorePropsFile.exists()
+if (hasCustomKeystore) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    compileSdk 34
+    namespace 'com.neu.acceleration'
+
+    if (hasCustomKeystore) {
+        signingConfigs {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+                storePassword keystoreProps['storePassword']
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.neu.acceleration"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0-d2d-mesh"
+
+        buildConfigField "String", "PROXY_HOST", "\"${proxyHost}\""
+        buildConfigField "int", "PROXY_WIFI_PORT", "${proxyWifiPort}"
+        buildConfigField "int", "PROXY_LTE_PORT", "${proxyLtePort}"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            if (hasCustomKeystore) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            if (hasCustomKeystore) {
+                signingConfig signingConfigs.release
+            }
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/NOTICE.txt'
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "multipath-d2d-mesh-${defaultConfig.versionName}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation project(':lib-mesh')
+
+    implementation 'androidx.datastore:datastore-preferences:1.0.0'
+    implementation 'androidx.datastore:datastore-core:1.0.0'
+    implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1"
+
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    implementation 'com.google.zxing:core:3.4.1'
+
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'com.google.android.material:material:1.3.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+}

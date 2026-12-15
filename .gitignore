@@ -1,0 +1,48 @@
+# Build outputs
+**/build/
+**/target/
+**/classes/
+**/.gradle/
+**/out/
+
+# Local environment & private credentials (NEVER commit)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+agconnect-services.json
+google-services.json
+
+# Compiled binaries & archives
+*.apk
+*.aab
+*.dex
+*.class
+*.so
+*.dll
+*.dylib
+*.o
+*.zip
+*.tar.gz
+
+# Runtime logs, packet captures & speedtest outputs
+*.log
+**/logs/
+**/captures/
+**/uploads/
+**/speed-results/
+*.pcap
+*.pcapng
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.specstory/
+.agents/
+*.iml
+.DS_Store
+Thumbs.db
+~$*

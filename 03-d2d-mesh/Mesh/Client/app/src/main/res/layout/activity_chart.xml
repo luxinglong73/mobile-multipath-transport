@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sv" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/ipText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="IP：等待连接"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/serverText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="服务器：等待连接"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/netstatusText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="网络状态：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/wifidelayText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="WiFi 时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/lossRateText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="丢包率：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/RssiText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="信号强度：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/transportDelay"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="传输时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <com.github.mikephil.charting.charts.LineChart android:id="@+id/mLineChart"
+            android:layout_width="match_parent" android:layout_height="220dp"
+            android:layout_marginTop="16dp" />
+        <com.github.mikephil.charting.charts.LineChart android:id="@+id/trafficChart"
+            android:layout_width="match_parent" android:layout_height="220dp"
+            android:layout_marginTop="16dp" />
+        <TextView android:id="@+id/dataRecord"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="等待数据包统计"
+            android:textColor="#222222" android:textSize="14sp" />
+        <Button android:id="@+id/stopButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="16dp"
+            android:text="@string/stop_button" />
+        <TextView android:id="@+id/delay_latter"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="加速后时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/delay_former"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="加速前时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/dstAddr"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="目标地址：等待业务流量"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/avgDelay_f"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="加速前平均时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/avgDelay_l"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="加速后平均时延：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/avgLoss_wifi"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="WiFi 平均丢包率：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+        <TextView android:id="@+id/avgLoss_dual"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="聚合平均丢包率：等待反馈"
+            android:textColor="#222222" android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>

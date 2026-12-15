@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.neu.entities.components.MainActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/test_uplink"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:onClick="handleClick"
+            android:text="@string/test_uplink"
+            android:textAllCaps="false"
+            app:layout_constraintStart_toStartOf="@id/line"
+            app:layout_constraintEnd_toStartOf="@id/guideline"
+            app:layout_constraintTop_toTopOf="@id/line" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <Button
+            android:id="@+id/test_downlink"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:onClick="handleClick"
+            android:text="@string/test_downlink"
+            android:textAllCaps="false"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/guideline"
+            app:layout_constraintEnd_toEndOf="@id/line"
+            app:layout_constraintTop_toTopOf="@id/line" />
+
+        <Button
+                android:id="@+id/test_wifi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="handleClick"
+                android:text="@string/test_wifi"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toStartOf="@id/line"
+                app:layout_constraintEnd_toStartOf="@id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/test_uplink"/>
+
+        <Button
+                android:id="@+id/test_lte"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="handleClick"
+                android:text="@string/test_lte"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toEndOf="@id/guideline"
+                app:layout_constraintEnd_toEndOf="@id/line"
+                app:layout_constraintTop_toBottomOf="@+id/test_downlink"/>
+
+        <Button
+                android:id="@+id/start_vpnService"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="handleClick"
+                android:text="@string/start_vpnService"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toStartOf="@id/line"
+                app:layout_constraintEnd_toStartOf="@id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/test_wifi"/>
+
+        <Button
+                android:id="@+id/test_stop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:onClick="handleClick"
+                android:text="@string/test_stop"
+                android:textAllCaps="false"
+                app:layout_constraintStart_toEndOf="@id/guideline"
+                app:layout_constraintEnd_toEndOf="@id/line"
+                app:layout_constraintTop_toBottomOf="@+id/test_lte"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+
+        <Button
+            android:id="@+id/undefined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="handleClick"
+            android:text="@string/undefined"
+            android:textAllCaps="false"
+            app:layout_constraintTop_toBottomOf="@id/line" />
+
+    <TextView
+            android:id="@+id/recv_msg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/recv_msg"
+            app:layout_constraintTop_toBottomOf="@id/undefined" />
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/recv_msg">
+    </WebView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

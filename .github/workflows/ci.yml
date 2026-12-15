@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  proxy-servers-and-jni:
+    name: Linux ProxyServer JUnit & JNI Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+
+      - name: Validate shell scripts syntax
+        run: |
+          for file in scripts/*.sh 0*/ProxyServer/*.sh 03-d2d-mesh/Mesh/ProxyServer/*.sh; do
+            bash -n "$file"
+          done
+
+      - name: Compile Linux TUN JNI native libraries (tunDevice.so)
+        run: bash scripts/build-jni.sh
+
+      - name: Test & package Stage-1 Full-Redundancy ProxyServer
+        run: mvn -B -s .github/maven-settings.xml -f 01-single-redundancy/ProxyServer/pom.xml package
+
+      - name: Test & package Stage-2 Uplink-Aggregation ProxyServer
+        run: mvn -B -s .github/maven-settings.xml -f 02-single-aggregation/ProxyServer/pom.xml package
+
+      - name: Test & package Stage-3 D2D-Mesh ProxyServer
+        run: mvn -B -s .github/maven-settings.xml -f 03-d2d-mesh/Mesh/ProxyServer/pom.xml package
+
+      - name: Package Echo Testbench Server
+        run: mvn -B -s .github/maven-settings.xml -f tools/echo-testbench/Server/pom.xml package
+
+  android-single-device-clients:
+    name: Android Stage-1 & Stage-2 Clients (JDK 11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Android SDK packages
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-30" "platforms;android-33" "build-tools;30.0.3"
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: gradle
+
+      - name: Unit test & assemble Stage-1 Redundancy Client
+        working-directory: 01-single-redundancy/Client
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+
+      - name: Unit test & assemble Stage-2 Aggregation Client
+        working-directory: 02-single-aggregation/Client
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+
+      - name: Assemble echo client
+        working-directory: tools/echo-testbench/TestGame
+        run: ./gradlew :app:assembleDebug --no-daemon -PechoHost=10.0.0.1
+
+  android-d2d-mesh-and-tools:
+    name: Android Stage-3 D2D Mesh & SpeedTestApp (JDK 17)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+
+      - name: Install Android SDK packages
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;30.0.3"
+
+      - name: Unit test & assemble Stage-3 D2D Mesh Client
+        working-directory: 03-d2d-mesh/Mesh/Client
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+
+      - name: Assemble SpeedTestApp
+        working-directory: tools/speedtest-app
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon
