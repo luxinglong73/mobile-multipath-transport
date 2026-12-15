@@ -28,8 +28,7 @@ for info in /proc/[0-9]*/fdinfo/*; do
     fi
 done
 
-ip link show dev "$TUN_DEV" >/dev/null
-if [[ "$(cat "/sys/class/net/${TUN_DEV}/mtu")" != "$EXPECTED_MTU" ]]; then
+if ! ip -o link show dev "$TUN_DEV" | grep -Fq " mtu $EXPECTED_MTU "; then
     echo "Error: $TUN_DEV MTU must be $EXPECTED_MTU (override with EXPECTED_MTU=...). Run ../../scripts/setup-tun-nat.sh first." >&2
     exit 1
 fi
