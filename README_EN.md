@@ -8,6 +8,14 @@
 [![Platform: Android & Linux](https://img.shields.io/badge/Platform-Android_7.0%2B_%7C_Linux_TUN-success.svg)](#quick-start)
 [![CI](https://github.com/luxinglong73/mobile-multipath-transport/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
+## Install with a coding assistant
+
+Copy this prompt into an assistant with terminal access. See the [installation guide in Chinese](AI_INSTALL.md) and [agent instructions](AGENTS.md).
+
+```text
+Install https://github.com/luxinglong73/mobile-multipath-transport using AGENTS.md, AI_INSTALL.md and SECURITY.md. Confirm the mode, dedicated Linux host, reachable proxy IPv4 and ADB device. Check dependencies and use the repository installers. Explain privileged changes and get permission before changing networking or replacing an app. Build only when no targets are available. Report server readiness, APK installation, real traffic verification and rollback separately.
+```
+
 ---
 
 ## 1. Overview

@@ -8,6 +8,16 @@
 [![Platform: Android & Linux](https://img.shields.io/badge/Platform-Android_7.0%2B_%7C_Linux_TUN-success.svg)](#快速开始)
 [![CI](https://github.com/luxinglong73/mobile-multipath-transport/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
+## AI 一键安装
+
+将下面整段复制给能操作终端的 AI 助手。准备好实验服务器和手机后，它可以按[安装指南](AI_INSTALL.md)完成部署。没有设备也可以只编译和测试。
+
+```text
+请安装 https://github.com/luxinglong73/mobile-multipath-transport 。先阅读仓库根目录的 AGENTS.md、AI_INSTALL.md 和 SECURITY.md。请集中确认实验模式、Linux 主机、手机可达的代理 IPv4 和目标 ADB 设备。使用仓库脚本检查依赖、编译测试、部署代理并安装客户端。管理员操作、修改网络或覆盖应用前先说明影响并取得授权。没有设备就只做构建。分别报告代理就绪、APK 安装和真机流量验证结果，并告诉我如何停止和回滚。
+```
+
+[Linux 安装脚本](scripts/install.sh) · [Android 安装脚本](scripts/install_android.py) · [环境要求和排错](AI_INSTALL.md)
+
 ---
 
 ## 1. 项目简介

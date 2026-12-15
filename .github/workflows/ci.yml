@@ -27,17 +27,15 @@ jobs:
             bash -n "$file"
           done
 
-      - name: Compile Linux TUN JNI native libraries (tunDevice.so)
-        run: bash scripts/build-jni.sh
+      - name: Build JNI, test and package all proxy modes via installer
+        run: |
+          for mode in redundancy aggregation mesh; do
+            bash scripts/install.sh "$mode" --mirror
+          done
 
-      - name: Test & package Stage-1 Full-Redundancy ProxyServer
-        run: mvn -B -s .github/maven-settings.xml -f 01-single-redundancy/ProxyServer/pom.xml package
-
-      - name: Test & package Stage-2 Uplink-Aggregation ProxyServer
-        run: mvn -B -s .github/maven-settings.xml -f 02-single-aggregation/ProxyServer/pom.xml package
-
-      - name: Test & package Stage-3 D2D-Mesh ProxyServer
-        run: mvn -B -s .github/maven-settings.xml -f 03-d2d-mesh/Mesh/ProxyServer/pom.xml package
+      - name: Verify proxy startup and rollback in an isolated network namespace
+        timeout-minutes: 4
+        run: sudo unshare --net bash scripts/test-install.sh
 
       - name: Package Echo Testbench Server
         run: mvn -B -s .github/maven-settings.xml -f tools/echo-testbench/Server/pom.xml package
@@ -59,17 +57,14 @@ jobs:
           java-version: '11'
           cache: gradle
 
-      - name: Unit test & assemble Stage-1 Redundancy Client
-        working-directory: 01-single-redundancy/Client
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+      - name: Check ADB safeguards with simulated devices
+        run: python3 -B scripts/test_android_install.py
 
-      - name: Unit test & assemble Stage-2 Aggregation Client
-        working-directory: 02-single-aggregation/Client
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+      - name: Test and assemble redundancy with the Android installer
+        run: python3 scripts/install_android.py redundancy --host 203.0.113.10
+
+      - name: Test and assemble aggregation with the Android installer
+        run: python3 scripts/install_android.py aggregation --host 203.0.113.10
 
       - name: Assemble echo client
         working-directory: tools/echo-testbench/TestGame
@@ -93,11 +88,8 @@ jobs:
       - name: Install Android SDK packages
         run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;30.0.3"
 
-      - name: Unit test & assemble Stage-3 D2D Mesh Client
-        working-directory: 03-d2d-mesh/Mesh/Client
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon -PproxyHost=203.0.113.10
+      - name: Test and assemble mesh with the Android installer
+        run: python3 scripts/install_android.py mesh --host 203.0.113.10
 
       - name: Assemble SpeedTestApp
         working-directory: tools/speedtest-app
